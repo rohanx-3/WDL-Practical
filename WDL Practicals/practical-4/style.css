@@ -1,0 +1,11 @@
+body {
+    background: linear-gradient(to right, #74ebd5, #acb6e5);
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    text-decoration: underline;
+    padding: 20px;
+}

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation</title>
+
+    <script>
+        function validateForm() {
+
+            var name = document.getElementById("name").value.trim();
+            var email = document.getElementById("email").value.trim();
+
+            var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            // Name validation
+            if (name === "") {
+                alert("Name cannot be empty");
+                return false;
+            }
+
+            // Email validation
+            if (email === "") {
+                alert("Email cannot be empty");
+                return false;
+            }
+
+            // Email format validation
+            if (!emailPattern.test(email)) {
+                alert("Please enter a valid email address");
+                return false;
+            }
+
+            alert("Form submitted successfully!");
+            return true;
+        }
+    </script>
+</head>
+
+<body>
+
+    <h2 align="center"><u>Form</u></h2>
+    <hr>
+
+    <form onsubmit="return validateForm()">
+
+        <p>
+            <label>Name:</label><br>
+            <input type="text" id="name" placeholder="Enter your name">
+        </p>
+
+        <p>
+            <label>Email:</label><br>
+            <input type="email" id="email" placeholder="Enter your email">
+        </p>
+
+        <p>
+            <label>Gender:</label><br>
+            <input type="radio" name="gender" value="male"> Male<br>
+            <input type="radio" name="gender" value="female"> Female<br>
+        </p>
+
+        <p>
+            <label>Birth Date:</label><br>
+            <input type="date" name="dob" required>
+        </p>
+
+        <p>
+            <input type="submit" value="Submit">
+        </p>
+
+    </form>
+
+</body>
+</html>

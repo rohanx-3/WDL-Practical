@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Validation</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+        }
+        input {
+            padding: 8px;
+            width: 250px;
+            margin-top: 5px;
+        }
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+    </style>
+
+    <script>
+        function validateForm() {
+            var name = document.getElementById("name").value.trim();
+            var email = document.getElementById("email").value.trim();
+
+            var nameError = document.getElementById("nameError");
+            var emailError = document.getElementById("emailError");
+
+            // Clear previous errors
+            nameError.innerHTML = "";
+            emailError.innerHTML = "";
+
+            var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            // Name validation
+            if (name === "") {
+                nameError.innerHTML = "Name cannot be empty";
+                return false;
+            }
+
+            // Email validation
+            if (email === "") {
+                emailError.innerHTML = "Email cannot be empty";
+                return false;
+            }
+
+            if (!emailPattern.test(email)) {
+                emailError.innerHTML = "Enter a valid email address";
+                return false;
+            }
+
+            alert("Form submitted successfully!");
+            return true;
+        }
+    </script>
+</head>
+
+<body>
+
+    <h2>User Registration Form</h2>
+
+    <form onsubmit="return validateForm()">
+
+        <label>Name:</label><br>
+        <input type="text" id="name">
+        <div id="nameError" class="error"></div><br>
+
+        <label>Email:</label><br>
+        <input type="text" id="email">
+        <div id="emailError" class="error"></div><br>
+
+        <input type="submit" value="Submit">
+
+    </form>
+
+</body>
+</html>
